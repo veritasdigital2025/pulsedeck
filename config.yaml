@@ -1,0 +1,12 @@
+thresholds:        # [amber, red] in %
+  cpu: [70, 90]
+  ram: [75, 90]
+  disk: [80, 92]
+  gpu: [75, 92]
+checks:
+  - {name: Cloudflare DNS, type: tcp, host: 1.1.1.1, port: 53}
+  - {name: Google HTTPS, type: http, url: "https://www.google.com", timeout: 3}
+  - {name: Ollama, type: http, url: "http://127.0.0.1:11434", timeout: 2}
+docker: true
+api: {enabled: false, host: 127.0.0.1, port: 9109}
+ai: {enabled: false, url: "http://127.0.0.1:11434", model: "qwen3:4b"}

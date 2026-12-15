@@ -1,0 +1,27 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="pulsedeck"
+version="0.3.0"
+description="Free, lightweight terminal control center: LED indicators, ports, GPU, Docker, themes, settings, mini mode and optional local AI"
+readme="README.md"
+license={text="MIT"}
+authors=[{name="Veritas Nexus Legal LLC"}]
+keywords=["system-monitor","terminal","tui","textual","psutil","gpu","docker","ports","dashboard","ollama"]
+classifiers=["Programming Language :: Python :: 3","License :: OSI Approved :: MIT License","Environment :: Console","Topic :: System :: Monitoring","Operating System :: OS Independent"]
+requires-python=">=3.9"
+dependencies=["psutil>=5.9","textual>=0.86","pyyaml>=6"]
+[project.optional-dependencies]
+gpu=["nvidia-ml-py>=12"]
+dev=["pytest"]
+[project.urls]
+Homepage="https://github.com/veritasdigital2025/pulsedeck"
+Issues="https://github.com/veritasdigital2025/pulsedeck/issues"
+Company="https://veritasnexuslegal.com/"
+[project.scripts]
+pulsedeck="pulsedeck.__main__:main"
+[tool.setuptools]
+packages=["pulsedeck"]
+[tool.pytest.ini_options]
+testpaths=["tests"]
